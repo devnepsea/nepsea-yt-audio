@@ -13,3 +13,7 @@ chrome_cookies.sqlite
 .DS_Store
 .env
 history.json
+build/
+dist/
+*.spec
+logs/server.log
