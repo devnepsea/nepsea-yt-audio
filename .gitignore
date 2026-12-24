@@ -12,3 +12,4 @@ cookies.txt
 chrome_cookies.sqlite
 .DS_Store
 .env
+history.json

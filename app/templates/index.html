@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nepsea Technologies — YouTube to Audio</title>
+  <title>Nepsea Technologies — Video & Audio Downloader</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -13,32 +13,61 @@
         <div class="logo">N</div>
         <div>
           <h1>Nepsea Technologies</h1>
-          <p>YouTube → Audio Converter</p>
+          <p>Video → Audio / Video Downloader</p>
         </div>
       </div>
       <span class="badge">Local • Private</span>
     </header>
 
     <main class="card">
-      <h2>Convert any YouTube video to MP3</h2>
-      <p class="subtitle">Paste a link, get a high-quality audio file. Nothing leaves your Mac.</p>
+      <h2>Paste any video link</h2>
+      <p class="subtitle">YouTube, TikTok, Instagram, Twitter/X, Vimeo, Facebook and 1000+ sites.</p>
 
-      <form id="convert-form" class="form">
-        <input
-          type="url"
-          id="url"
-          name="url"
-          placeholder="https://www.youtube.com/watch?v=..."
-          autocomplete="off"
-          required
-        >
-        <button type="submit" id="submit-btn">
-          <span class="btn-label">Download MP3</span>
+      <form id="load-form" class="form">
+        <input type="url" id="url" name="url" placeholder="https://..." autocomplete="off" required>
+        <button type="submit" id="load-btn">
+          <span class="btn-label">Load Video</span>
           <span class="spinner" hidden></span>
         </button>
       </form>
 
       <div id="status" class="status" hidden></div>
+
+      <div id="info-panel" class="info-panel" hidden>
+        <div class="info-thumb-wrap">
+          <img id="info-thumb" class="info-thumb" alt="thumbnail">
+        </div>
+        <div class="info-meta">
+          <h3 id="info-title">Title</h3>
+          <p id="info-uploader" class="muted"></p>
+          <p id="info-details" class="muted small"></p>
+          <div class="mode-actions">
+            <button id="dl-audio" class="btn-primary">🎵 Download Audio (MP3)</button>
+            <button id="dl-video" class="btn-secondary">🎬 Download Video (Best MP4)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="progress-panel" class="progress-panel" hidden>
+        <div class="progress-head">
+          <span id="progress-label">Starting…</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div id="progress-actions" class="progress-actions" hidden>
+          <a id="download-link" class="btn-primary" href="#">⬇ Save file</a>
+        </div>
+      </div>
+
+      <section class="history-section">
+        <div class="history-head">
+          <h3>History</h3>
+          <button id="clear-history" class="btn-ghost">Clear</button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
     </main>
 
     <footer class="footer">
