@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nepsea Technologies — YouTube to Audio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">N</div>
+        <div>
+          <h1>Nepsea Technologies</h1>
+          <p>YouTube → Audio Converter</p>
+        </div>
+      </div>
+      <span class="badge">Local • Private</span>
+    </header>
+
+    <main class="card">
+      <h2>Convert any YouTube video to MP3</h2>
+      <p class="subtitle">Paste a link, get a high-quality audio file. Nothing leaves your Mac.</p>
+
+      <form id="convert-form" class="form">
+        <input
+          type="url"
+          id="url"
+          name="url"
+          placeholder="https://www.youtube.com/watch?v=..."
+          autocomplete="off"
+          required
+        >
+        <button type="submit" id="submit-btn">
+          <span class="btn-label">Download MP3</span>
+          <span class="spinner" hidden></span>
+        </button>
+      </form>
+
+      <div id="status" class="status" hidden></div>
+    </main>
+
+    <footer class="footer">
+      © <span id="year"></span> Nepsea Technologies. Built for local personal use.
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

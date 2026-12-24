@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+*.mp3
+*.webm
+*.m4a
+downloads/*
+!downloads/.gitkeep
+logs/*
+!logs/.gitkeep
+cookies.txt
+chrome_cookies.sqlite
+.DS_Store
+.env
